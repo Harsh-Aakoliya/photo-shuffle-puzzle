@@ -1,15 +1,19 @@
 {
   "expo": {
-    "name": "photo-shuffle-puzzle",
+    "name": "Photo Shuffle Puzzle",
     "slug": "photo-shuffle-puzzle",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "photoshufflepuzzle",
-    "userInterfaceStyle": "automatic",
+    "scheme": "photoshuffle",
+    "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "This app needs access to your photos to create puzzles."
+      },
+      "bundleIdentifier": "com.harsh123890.photoshufflepuzzle"
     },
     "android": {
       "adaptiveIcon": {
@@ -19,30 +23,24 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.harsh123890.photoshufflepuzzle",
+      "permissions": [
+        "READ_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router",
       [
-        "expo-splash-screen",
+        "react-native-google-mobile-ads",
         {
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
-          "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
-          "dark": {
-            "backgroundColor": "#000000"
-          }
+          "androidAppId": "ca-app-pub-4650652862603726~5663997352",
+          "iosAppId": "ca-app-pub-4650652862603726~5663997352"
         }
       ]
-    ],
-    "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
-    }
+    ]
   }
 }
